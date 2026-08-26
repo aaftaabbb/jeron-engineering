@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, MessageCircle, Phone } from "lucide-react";
 import products, { getProductById } from "@/data/products";
 import company from "@/data/company";
@@ -71,7 +72,19 @@ export default async function ProductDetailPage({ params }) {
 
           <div className="grid grid-cols-1 lg:grid-cols-2">
             {/* Left — Image area */}
-            <div className="bg-graph bg-plate-warm aspect-square lg:aspect-auto lg:min-h-[400px] flex items-center justify-center relative border-b lg:border-b-0 lg:border-r border-steel-line">
+            <div className="bg-graph bg-plate-warm aspect-square lg:aspect-auto lg:min-h-[400px] flex items-center justify-center relative border-b lg:border-b-0 lg:border-r border-steel-line overflow-hidden">
+              {/* Real product image */}
+              {product.image && (
+                <Image
+                  src={product.image}
+                  alt={product.name}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center"
+                />
+              )}
+
+              {/* Fallback placeholder */}
               <div className="crosshair absolute inset-0" />
               <div className="flex flex-col items-center text-center p-6 relative z-10">
                 <div className="w-28 h-28 rounded-full bg-ink/5 border-2 border-steel-line/50 flex items-center justify-center mb-4">

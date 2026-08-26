@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import company from "@/data/company";
 
@@ -12,13 +13,22 @@ export default function ProductCard({ product }) {
       {/* Catalog number stamp */}
       <div className="catalog-num">{product.partNo}</div>
 
-      {/* Image area — graph paper background + crosshair */}
+      {/* Image area */}
       <Link href={`/products/${product.id}`} className="block">
         <div className="relative aspect-[4/3] bg-graph bg-plate-warm overflow-hidden">
-          {/* Crosshair lines */}
-          <div className="absolute inset-0 crosshair" />
+          {/* Real product image */}
+          {product.image && (
+            <Image
+              src={product.image}
+              alt={product.name}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
+            />
+          )}
 
-          {/* Center content */}
+          {/* Fallback crosshair + placeholder */}
+          <div className="absolute inset-0 crosshair" />
           <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
             <div className="w-14 h-14 rounded-full bg-ink/5 border border-steel-line/50 flex items-center justify-center mb-2 group-hover:border-shop-green/40 transition-colors">
               <span className="font-display font-bold text-shop-green text-lg">
