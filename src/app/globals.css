@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #14181C;
+  --color-ink-light: #1E2328;
+  --color-ink-mid: #2A3038;
+  --color-plate: #EDEBE4;
+  --color-plate-dark: #E2DFD6;
+  --color-plate-warm: #F5F3EC;
+  --color-shop-green: #3D5A4C;
+  --color-shop-green-light: #4A6D5C;
+  --color-safety: #C4451C;
+  --color-safety-light: #D4572E;
+  --color-steel: #8A8F94;
+  --color-steel-dark: #6B7075;
+  --color-steel-line: #D8D4C9;
+  --color-panel: #FFFFFF;
+
+  --font-display: var(--font-barlow-condensed);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: #EDEBE4;
+  color: #14181C;
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+::selection { background-color: #3D5A4C; color: #FFFFFF; }
+:focus-visible { outline: 2px solid #C4451C; outline-offset: 2px; }
+
+/* ═══════════════════════════════════════════
+   INDUSTRIAL TEXTURE PATTERNS
+   ═══════════════════════════════════════════ */
+
+/* Blueprint grid — large + small subdivisions */
+.bg-blueprint {
+  background-image:
+    linear-gradient(rgba(61,90,76,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61,90,76,0.07) 1px, transparent 1px),
+    linear-gradient(rgba(61,90,76,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61,90,76,0.035) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+}
+
+/* Dense ruled lines — like a datasheet page */
+.bg-ruled {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 27px,
+    #D8D4C9 27px,
+    #D8D4C9 28px
+  );
+}
+
+/* Graph paper — for product cards */
+.bg-graph {
+  background-image:
+    linear-gradient(rgba(61,90,76,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61,90,76,0.06) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Diagonal hatch */
+.bg-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 4px,
+    rgba(61,90,76,0.04) 4px,
+    rgba(61,90,76,0.04) 5px
+  );
+}
+
+/* Hazard stripe — safety accent */
+.stripe-accent {
+  background: repeating-linear-gradient(
+    -45deg,
+    #C4451C,
+    #C4451C 3px,
+    transparent 3px,
+    transparent 8px
+  );
+}
+
+/* Steel brushed texture */
+.bg-brushed {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(138,143,148,0.03) 0px,
+      rgba(138,143,148,0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* ═══════════════════════════════════════════
+   INDUSTRIAL COMPONENT CLASSES
+   ═══════════════════════════════════════════ */
+
+/* Catalog plate number tag — the stamped reference number */
+.plate-tag {
+  position: relative;
+  display: inline-block;
+  padding: 3px 12px 3px 8px;
+  background: #14181C;
+  color: #EDEBE4;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, 93% 100%, 0 100%);
+}
+
+/* Catalog reference number — top-left corner stamp on cards */
+.catalog-num {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  padding: 4px 10px 3px 6px;
+  background: #14181C;
+  color: #C4451C;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  line-height: 1;
+}
+.catalog-num::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #C4451C;
+}
+
+/* Section divider with industrial marker */
+.section-marker {
+  position: relative;
+  padding-left: 1rem;
+}
+.section-marker::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #C4451C;
+}
+
+/* Catalog heading — section title in the binder */
+.catalog-heading {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 0.92;
+  color: #14181C;
+}
+
+/* Datasheet label — small mono label above values */
+.ds-label {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #8A8F94;
+  line-height: 1;
+}
+
+/* Crosshair marker — for empty product image areas */
+.crosshair {
+  position: relative;
+}
+.crosshair::before,
+.crosshair::after {
+  content: '';
+  position: absolute;
+  background: rgba(61,90,76,0.2);
+}
+.crosshair::before {
+  top: 50%;
+  left: 12px;
+  right: 12px;
+  height: 1px;
+}
+.crosshair::after {
+  left: 50%;
+  top: 12px;
+  bottom: 12px;
+  width: 1px;
+}
+
+/* ═══════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════ */
+
+@keyframes slow-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes slow-spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+.animate-slow-spin { animation: slow-spin 30s linear infinite; }
+.animate-slow-spin-reverse { animation: slow-spin-reverse 45s linear infinite; }
+
+@keyframes dash-offset { to { stroke-dashoffset: 0; } }
+.animate-dash {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: dash-offset 2s ease-out forwards;
+}
+
+@keyframes stamp-in {
+  0% { opacity: 0; transform: scale(1.3) rotate(-2deg); }
+  60% { opacity: 1; transform: scale(0.97) rotate(0.5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+.animate-stamp { animation: stamp-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slow-spin,
+  .animate-slow-spin-reverse { animation: none; }
+  .animate-dash { animation: none; stroke-dashoffset: 0; }
+  .animate-stamp { animation: none; }
+}
