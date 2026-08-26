@@ -8,8 +8,9 @@ export function generateStaticParams() {
   return products.map((p) => ({ id: p.id }));
 }
 
-export function generateMetadata({ params }) {
-  const product = getProductById(params.id);
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  const product = getProductById(id);
   if (!product) return { title: "Product Not Found" };
   return {
     title: product.name,
@@ -17,8 +18,9 @@ export function generateMetadata({ params }) {
   };
 }
 
-export default function ProductDetailPage({ params }) {
-  const product = getProductById(params.id);
+export default async function ProductDetailPage({ params }) {
+  const { id } = await params;
+  const product = getProductById(id);
   if (!product) notFound();
 
   const category = company.categories.find((c) => c.slug === product.category);
